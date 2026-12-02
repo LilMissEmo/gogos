@@ -116,7 +116,6 @@
 
 <script>
   const COMMANDS = [
-    // Gogo's Crazy Bones
     { cat: "gogos", cmd: "!blindbag", aliases: "", desc: "Open a free Gogo's Crazy Bones blind bag pack on stream (10 min cooldown).", tag: "Gogo's Cards" },
     { cat: "gogos", cmd: "!gogos", aliases: "!album • !binder", desc: "Check your Gogo card count, Top Trumps progress, and get your personal digital binder link.", tag: "Gogo's Cards" },
     { cat: "gogos", cmd: "!battle @user", aliases: "", desc: "Challenge another chatter to a Top Trumps card battle.", tag: "Gogo's Top Trumps" },
@@ -125,7 +124,6 @@
     { cat: "gogos", cmd: "!accept", aliases: "", desc: "Accept an incoming Gogo card trade offer.", tag: "Gogo's Trading" },
     { cat: "gogos", cmd: "!showcase <Card1, Card2, Card3>", aliases: "!showcase clear", desc: "Pin up to 3 favorite owned cards to the top of your public binder.", tag: "Gogo's Binder" },
 
-    // Spotify Music
     { cat: "music", cmd: "!sr <Spotify link>", aliases: "!request • !songRequest", desc: "Request a Spotify song (available to followers, or anyone via Channel Points).", tag: "Spotify" },
     { cat: "music", cmd: "!song", aliases: "!nowplaying", desc: "Display the currently playing Spotify track.", tag: "Spotify" },
     { cat: "music", cmd: "!lastSong", aliases: "", desc: "Show the previous song that played on stream.", tag: "Spotify" },
@@ -137,7 +135,6 @@
     { cat: "music", cmd: "!playlists", aliases: "!playlist", desc: "View available stream Spotify playlists.", tag: "Spotify" },
     { cat: "music", cmd: "!volume <1-100>", aliases: "!vol", desc: "Adjust song request playback volume.", tag: "Spotify" },
 
-    // Govee Room Lights
     { cat: "lights", cmd: "!govColor <color>", aliases: "", desc: "Change the room's Govee smart lights to a color or hex code (e.g., !govColor purple).", tag: "Govee Lights" },
     { cat: "lights", cmd: "!govBrightness <1-100>", aliases: "", desc: "Adjust the brightness of the room lights.", tag: "Govee Lights" },
     { cat: "lights", cmd: "!govColorTemp <temp>", aliases: "", desc: "Change the warm/cool white temperature of the lights.", tag: "Govee Lights" },
@@ -147,11 +144,138 @@
     { cat: "lights", cmd: "!govSnapshot", aliases: "", desc: "Apply a saved Govee lighting snapshot.", tag: "Govee Lights" },
     { cat: "lights", cmd: "!govPower", aliases: "", desc: "Toggle the Govee room lights on or off.", tag: "Govee Lights" },
 
-    // Points & Minigames
     { cat: "points", cmd: "!points", aliases: "", desc: "Check your current loyalty points balance and leaderboard rank.", tag: "StreamElements" },
     { cat: "points", cmd: "!leaderboard", aliases: "!top", desc: "View the top loyalty points leaderboard.", tag: "StreamElements" },
     { cat: "points", cmd: "!givepoints @user <amount>", aliases: "", desc: "Transfer some of your loyalty points to another chatter.", tag: "StreamElements" },
     { cat: "points", cmd: "!gamble / !roulette <amount>", aliases: "", desc: "Risk your loyalty points in chat roulette.", tag: "Minigame" },
     { cat: "points", cmd: "!slots <amount>", aliases: "", desc: "Spin the chat slot machine for loyalty points.", tag: "Minigame" },
     { cat: "points", cmd: "!bet <option> <amount>", aliases: "!contest", desc: "Check an active prediction contest or place a points bet.", tag: "Minigame" },
-    { cat: "points", cmd: "!redeem <item>", aliases: "!items", desc: "Browse StreamElements store items or redeem one
+    { cat: "points", cmd: "!redeem <item>", aliases: "!items", desc: "Browse StreamElements store items or redeem one with points.", tag: "StreamElements" },
+    { cat: "points", cmd: "!enter", aliases: "!giveaway", desc: "Check active giveaways or buy giveaway tickets.", tag: "StreamElements" },
+
+    { cat: "fun", cmd: "!8ball <question>", aliases: "", desc: "Ask the Magic 8-Ball a yes/no question.", tag: "Fun" },
+    { cat: "fun", cmd: "!pick <opt1, opt2, ...>", aliases: "", desc: "Let the bot pick randomly from a comma-separated list of options.", tag: "Fun" },
+    { cat: "fun", cmd: "!diceroll", aliases: "", desc: "Roll a 6-sided die.", tag: "Fun" },
+    { cat: "fun", cmd: "!coinflip", aliases: "", desc: "Flip a coin for heads or tails.", tag: "Fun" },
+    { cat: "fun", cmd: "!aesthetic <text>", aliases: "", desc: "Convert your message into full-width vaporwave text.", tag: "Fun" },
+    { cat: "fun", cmd: "!joke", aliases: "", desc: "Get a random joke in chat.", tag: "Fun" },
+    { cat: "fun", cmd: "!funfact", aliases: "!catfact • !dogfact • !numbersfact", desc: "Learn a random fun, cat, dog, or math fact.", tag: "Fun" },
+    { cat: "fun", cmd: "!chucknorris", aliases: "", desc: "Get a random Chuck Norris fact.", tag: "Fun" },
+    { cat: "fun", cmd: "!blame", aliases: "", desc: "Add to the counter blaming Brownie.", tag: "Channel Meme" },
+    { cat: "fun", cmd: "!hiccup", aliases: "", desc: "Log another Emo hiccup on the stream counter.", tag: "Channel Meme" },
+    { cat: "fun", cmd: "!vibration", aliases: "!kaleido • !xk • !koogs", desc: "Community inside-joke & friend shoutout commands.", tag: "Channel Meme" },
+    { cat: "fun", cmd: "!soundalerts leaderboard", aliases: "!soundalerts bits • !soundalerts channelpoints", desc: "Check Sound Alerts stats and top alert triggers.", tag: "Sound Alerts" },
+
+    { cat: "chat", cmd: "!checkin", aliases: "!checkins", desc: "Log your daily stream check-in or view the check-in leaderboard.", tag: "Streamer.bot" },
+    { cat: "chat", cmd: "!discord", aliases: "", desc: "Get the invite link to join the community Discord server.", tag: "Socials" },
+    { cat: "chat", cmd: "!lurk", aliases: "", desc: "Let chat know you're lurking and supporting the stream.", tag: "Chat" },
+    { cat: "chat", cmd: "!clip", aliases: "", desc: "Create a Twitch clip of the last 30 seconds.", tag: "Chat" },
+    { cat: "chat", cmd: "!specs", aliases: "", desc: "Display LilMissEmo's PC specs.", tag: "Info" },
+    { cat: "chat", cmd: "!uptime", aliases: "", desc: "See how long the current stream has been live.", tag: "Info" },
+    { cat: "chat", cmd: "!followage", aliases: "!subage • !accountage • !watchtime", desc: "Check how long you've followed, subbed, or watched the channel.", tag: "Info" },
+    { cat: "chat", cmd: "!quote", aliases: "", desc: "Pull up a random memorable stream quote (or search by #ID).", tag: "Chat" },
+    { cat: "chat", cmd: "!emotes", aliases: "", desc: "List active BTTV emotes enabled in chat.", tag: "Chat" },
+    { cat: "chat", cmd: "!chatstats", aliases: "", desc: "View the channel's StreamElements chat stats page.", tag: "Info" },
+    { cat: "chat", cmd: "!vanish", aliases: "", desc: "Purge your own messages in a puff of smoke (1-second self-timeout).", tag: "Chat" },
+    { cat: "chat", cmd: "!tip", aliases: "", desc: "Get the StreamElements tipping link to support the stream.", tag: "Socials" }
+  ];
+
+  const CATEGORY_NAMES = {
+    gogos: "🃏 Gogo's Crazy Bones",
+    music: "🎵 Spotify Music & Requests",
+    lights: "💡 Govee Room Lights",
+    points: "🪙 Loyalty Points & Minigames",
+    fun: "🎲 Fun, Memes & Sound Alerts",
+    chat: "💬 Chat, Socials & Channel Info"
+  };
+
+  let activeCat = "all";
+
+  function copyCmd(text, btn) {
+    const clean = text.split(" ")[0];
+    navigator.clipboard.writeText(clean).then(() => {
+      const old = btn.textContent;
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = old;
+        btn.classList.remove("copied");
+      }, 1500);
+    });
+  }
+
+  function render() {
+    const query = document.getElementById("search-box").value.trim().toLowerCase();
+    const container = document.getElementById("commands-container");
+    const emptyMsg = document.getElementById("empty-msg");
+
+    const filtered = COMMANDS.filter(c => {
+      const matchesCat = activeCat === "all" || c.cat === activeCat;
+      const matchesQuery = !query ||
+        c.cmd.toLowerCase().includes(query) ||
+        c.aliases.toLowerCase().includes(query) ||
+        c.desc.toLowerCase().includes(query) ||
+        c.tag.toLowerCase().includes(query);
+      return matchesCat && matchesQuery;
+    });
+
+    if (!filtered.length) {
+      container.innerHTML = "";
+      emptyMsg.style.display = "block";
+      return;
+    }
+    emptyMsg.style.display = "none";
+
+    const groups = {};
+    for (const item of filtered) {
+      if (!groups[item.cat]) groups[item.cat] = [];
+      groups[item.cat].push(item);
+    }
+
+    let html = "";
+    for (const catKey of Object.keys(CATEGORY_NAMES)) {
+      const items = groups[catKey];
+      if (!items || !items.length) continue;
+      html += `
+        <div class="category-section">
+          <div class="category-title">
+            <span>${CATEGORY_NAMES[catKey]}</span>
+            <span class="category-count">${items.length} commands</span>
+          </div>
+          <div class="cmd-grid">`;
+      for (const c of items) {
+        const safeCmd = c.cmd.replace(/'/g, "\\'");
+        html += `
+          <div class="cmd-card">
+            <div>
+              <div class="cmd-top">
+                <div>
+                  <div class="cmd-name">${c.cmd}</div>
+                  ${c.aliases ? `<div class="cmd-aliases">Aliases: ${c.aliases}</div>` : ""}
+                </div>
+                <button class="copy-btn" onclick="copyCmd('${safeCmd}', this)">Copy</button>
+              </div>
+              <div class="cmd-desc">${c.desc}</div>
+            </div>
+            <div class="cmd-tag">${c.tag}</div>
+          </div>`;
+      }
+      html += `</div></div>`;
+    }
+
+    container.innerHTML = html;
+  }
+
+  document.getElementById("search-box").addEventListener("input", render);
+  document.getElementById("filter-bar").addEventListener("click", e => {
+    if (!e.target.classList.contains("filter-btn")) return;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    e.target.classList.add("active");
+    activeCat = e.target.dataset.cat;
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
