@@ -155,4 +155,187 @@
 
   function getRarityClass(category, isMostWantedTrump = false) {
     if (isMostWantedTrump || category === 'Most Wanted') return 'rarity-ultrarare';
-    if (category === 'Legendary Easter Egg') return 'rarity-
+    if (category === 'Legendary Easter Egg') return 'rarity-legendary';
+    if (category === 'Leader Rare') return 'rarity-rare';
+    if (category === 'Power Gogo') return 'rarity-power';
+    if (category === 'Top Trump') return 'rarity-trump';
+    return 'rarity-common';
+  }
+
+  function getShowcaseKeys(u) {
+    const saved = localStorage.getItem('gogo_showcase_' + u);
+    if (saved) {
+      try { return JSON.parse(saved); } catch (e) {}
+    }
+    return (db.users[u] && Array.isArray(db.users[u].showcase)) ? db.users[u].showcase : [];
+  }
+
+  function togglePin(u, key) {
+    let pins = getShowcaseKeys(u);
+    if (pins.includes(key)) {
+      pins = pins.filter(k => k !== key);
+    } else {
+      if (pins.length >= 3) pins.shift();
+      pins.push(key);
+    }
+    localStorage.setItem('gogo_showcase_' + u, JSON.stringify(pins));
+    render();
+  }
+
+  function copyShowcaseCmd(u) {
+    const pins = getShowcaseKeys(u);
+    const names = pins.map(k => k.replace(/^trump:|^card:/, '').replace(/^MostWanted_/, '').split('_')[0]);
+    const cmd = names.length ? `!showcase ${names.join(', ')}` : '!showcase clear';
+    navigator.clipboard.writeText(cmd).then(() => {
+      const btn = document.getElementById('copy-showcase-btn');
+      if (btn) {
+        btn.textContent = `Copied: ${cmd}`;
+        setTimeout(() => render(), 2200);
+      }
+    });
+  }
+
+  async function init() {
+    try {
+      const res = await fetch('collections.json?t=' + Date.now());
+      if (!res.ok) throw new Error('No data yet');
+      db = await res.json();
+    } catch (e) {
+      document.getElementById('stats-bar').textContent = 'Waiting for first Streamer.bot sync! Open a !blindbag on stream to populate the binder.';
+      return;
+    }
+
+    const select = document.getElementById('user-select');
+    const users = Object.keys(db.users).sort((a, b) => a.localeCompare(b));
+    select.innerHTML = users.length
+      ? users.map(u => `<option value="${u}">${db.users[u].displayName || u}</option>`).join('')
+      : '<option value="">No pulls yet!</option>';
+
+    const params = new URLSearchParams(window.location.search);
+    const reqUser = (params.get('user') || '').toLowerCase();
+    if (reqUser && db.users[reqUser]) select.value = reqUser;
+
+    select.addEventListener('change', () => {
+      const u = select.value;
+      if (u) history.replaceState(null, '', '?user=' + encodeURIComponent(u));
+      render();
+    });
+    document.getElementById('search-box').addEventListener('input', render);
+    render();
+  }
+
+  function render() {
+    const u = document.getElementById('user-select').value;
+    const query = document.getElementById('search-box').value.trim().toLowerCase();
+    const content = document.getElementById('content');
+    if (!u || !db.users[u]) { content.innerHTML = ''; return; }
+
+    const userData = db.users[u];
+    const ownedCards = userData.cards || {};
+    const ownedTrumps = userData.trumps || {};
+
+    const totalTrumps = db.catalog.trumps.length;
+    const ownedTrumpCount = Object.keys(ownedTrumps).length;
+    const totalCards = db.catalog.cards.length;
+    const ownedCardCount = Object.keys(ownedCards).length;
+
+    document.getElementById('stats-bar').innerHTML =
+      `<span class="pink">${userData.displayName || u}</span> — Gogo Cards: <span>${ownedCardCount}/${totalCards}</span> | Top Trumps: <span class="pink">${ownedTrumpCount}/${totalTrumps}</span>`;
+
+    const lookup = {};
+    for (const t of db.catalog.trumps) {
+      if ((ownedTrumps[t.file] || 0) > 0) {
+        const isMW = t.file.startsWith('MostWanted_');
+        lookup['trump:' + t.file] = {
+          key: 'trump:' + t.file, name: t.name, path: t.path,
+          rClass: getRarityClass('Top Trump', isMW),
+          sub: isMW ? `★ Most Wanted • ${t.stats || ''}` : (t.stats || 'Top Trump')
+        };
+      }
+    }
+    for (const c of db.catalog.cards) {
+      if ((ownedCards[c.name] || 0) > 0) {
+        lookup['card:' + c.name] = {
+          key: 'card:' + c.name, name: c.name, path: c.path,
+          rClass: getRarityClass(c.category, false),
+          sub: c.category
+        };
+      }
+    }
+
+    const pins = getShowcaseKeys(u).filter(k => lookup[k]).slice(0, 3);
+    let html = `
+      <div class="showcase-wrap">
+        <div class="showcase-header">
+          <div class="showcase-title">★ ${userData.displayName || u}'s Top 3 Card Showcase</div>
+          <button class="copy-cmd-btn" id="copy-showcase-btn" onclick="copyShowcaseCmd('${u}')">
+            ${pins.length ? 'Copy !showcase Chat Command' : 'Click ★ on any owned card to pin'}
+          </button>
+        </div>
+        <div class="showcase-slots">`;
+
+    for (let i = 0; i < 3; i++) {
+      const item = pins[i] ? lookup[pins[i]] : null;
+      if (item) {
+        html += `
+          <div class="card ${item.rClass} owned">
+            <button class="pin-btn pinned" title="Remove from Showcase" onclick="togglePin('${u}', '${item.key.replace(/'/g, "\\'")}')">★</button>
+            <img src="${encodeURI(item.path)}" />
+            <div class="card-name">${item.name}</div>
+            <div class="card-sub">${item.sub}</div>
+          </div>`;
+      } else {
+        html += `<div class="showcase-empty">Slot #${i + 1}<br>Click ★ on an owned card</div>`;
+      }
+    }
+    html += `</div></div>`;
+
+    const filteredTrumps = db.catalog.trumps.filter(t => t.name.toLowerCase().includes(query));
+    if (filteredTrumps.length) {
+      html += `<div class="section-title">Top Trumps Deck (${ownedTrumpCount}/${totalTrumps})</div><div class="grid">`;
+      for (const item of filteredTrumps) {
+        const qty = ownedTrumps[item.file] || 0;
+        const isMW = item.file.startsWith('MostWanted_');
+        const rClass = getRarityClass('Top Trump', isMW);
+        const subText = isMW ? `★ Most Wanted • ${item.stats || ''}` : (item.stats || 'Top Trump');
+        const key = 'trump:' + item.file;
+        const isPinned = pins.includes(key);
+        html += `
+          <div class="card ${rClass} ${qty > 0 ? 'owned' : 'missing'}">
+            ${qty > 0 ? `<button class="pin-btn ${isPinned ? 'pinned' : ''}" title="Pin to Showcase" onclick="togglePin('${u}', '${key.replace(/'/g, "\\'")}')">★</button>` : ''}
+            ${qty > 1 ? `<div class="count-badge">x${qty}</div>` : ''}
+            <img src="${encodeURI(item.path)}" loading="lazy" />
+            <div class="card-name">${item.name}</div>
+            <div class="card-sub">${subText}</div>
+          </div>`;
+      }
+      html += `</div>`;
+    }
+
+    const filteredCards = db.catalog.cards.filter(c => c.name.toLowerCase().includes(query));
+    if (filteredCards.length) {
+      html += `<div class="section-title">Gogo's Crazy Bones (${ownedCardCount}/${totalCards})</div><div class="grid">`;
+      for (const item of filteredCards) {
+        const qty = ownedCards[item.name] || 0;
+        const rClass = getRarityClass(item.category, false);
+        const key = 'card:' + item.name;
+        const isPinned = pins.includes(key);
+        html += `
+          <div class="card ${rClass} ${qty > 0 ? 'owned' : 'missing'}">
+            ${qty > 0 ? `<button class="pin-btn ${isPinned ? 'pinned' : ''}" title="Pin to Showcase" onclick="togglePin('${u}', '${key.replace(/'/g, "\\'")}')">★</button>` : ''}
+            ${qty > 1 ? `<div class="count-badge">x${qty}</div>` : ''}
+            <img src="${encodeURI(item.path)}" loading="lazy" />
+            <div class="card-name">${item.name}</div>
+            <div class="card-sub">${item.category}</div>
+          </div>`;
+      }
+      html += `</div>`;
+    }
+
+    content.innerHTML = html || '<div id="empty-msg">No matching cards found.</div>';
+  }
+
+  init();
+</script>
+</body>
+</html>
