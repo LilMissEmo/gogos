@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LilMissEmo's Gogo's Crazy Bones Binder</title>
+<style>
+  body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #121218; color: #f7fafc; }
+  header { background: #1a1a24; padding: 24px 20px; text-align: center; border-bottom: 2px solid #2d3748; }
+  h1 { margin: 0 0 8px; font-size: 28px; color: #90cdf4; }
+  p.sub { margin: 0 0 18px; color: #a0aec0; font-size: 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 700px; margin: 0 auto; }
+  select, input {
+    padding: 10px 14px; border-radius: 10px; border: 1px solid #4a5568;
+    background: #2d3748; color: #fff; font-size: 15px; outline: none;
+  }
+  select { min-width: 210px; cursor: pointer; }
+  input { flex: 1; min-width: 200px; }
+  .stats-bar { text-align: center; padding: 14px; font-size: 15px; color: #cbd5e0; background: #16161f; }
+  .stats-bar span { color: #f6e05e; font-weight: bold; }
+  .section-title { max-width: 1200px; margin: 28px auto 12px; padding: 0 20px; font-size: 20px; color: #90cdf4; border-bottom: 1px solid #2d3748; padding-bottom: 8px; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px; max-width: 1200px; margin: 0 auto 30px; padding: 0 20px;
+  }
+  .card {
+    background: #1e1e2a; border: 2px solid #2d3748; border-radius: 14px;
+    padding: 12px; text-align: center; position: relative; transition: transform 0.2s;
+  }
+  .card.owned { border-color: #63b3ed; box-shadow: 0 4px 16px rgba(99, 179, 237, 0.2); }
+  .card.owned.trump { border-color: #f6e05e; box-shadow: 0 4px 16px rgba(246, 224, 94, 0.25); }
+  .card.owned:hover { transform: translateY(-4px); }
+  .card.missing { opacity: 0.32; filter: grayscale(100%); }
+  .card img { width: 110px; height: 140px; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto 8px; }
+  .card-name { font-weight: 700; font-size: 14px; word-break: break-word; }
+  .card-sub { font-size: 11px; color: #a0aec0; margin-top: 3px; }
+  .count-badge {
+    position: absolute; top: 8px; right: 8px; background: #3182ce; color: #fff;
+    font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 10px;
+  }
+  .card.trump .count-badge { background: #d69e2e; color: #1a202c; }
+  #empty-msg { text-align: center; padding: 50px 20px; color: #a0aec0; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Gogo's Crazy Bones Collection Binder</h1>
+  <p class="sub">Pick your Twitch username to view your pulled Gogos &amp; Top Trumps deck</p>
+  <div class="controls">
+    <select id="user-select"><option value="">Loading collectors...</option></select>
+    <input type="text" id="search-box" placeholder="Search card name..." />
+  </div>
+</header>
+
+<div class="stats-bar" id="stats-bar">Select a collector above to view their binder!</div>
+<div id="content"></div>
+
+<script>
+  let db = { catalog: { cards: [], trumps: [] }, users: {} };
+
+  async function init() {
+    try {
+      const res = await fetch('collections.json?t=' + Date.now());
+      if (!res.ok) throw new Error('No data yet');
+      db = await res.json();
+    } catch (e) {
+      document.getElementById('stats-bar').textContent = 'Waiting for first Streamer.bot sync! Open a !blindbag on stream to populate the binder.';
+      return;
+    }
+
+    const select = document.getElementById('user-select');
+    const users = Object.keys(db.users).sort((a, b) => a.localeCompare(b));
+    select.innerHTML = users.length
+      ? users.map(u => `<option value="${u}">${db.users[u].displayName || u}</option>`).join('')
+      : '<option value="">No pulls yet!</option>';
+
+    const params = new URLSearchParams(window.location.search);
+    const reqUser = (params.get('user') || '').toLowerCase();
+    if (reqUser && db.users[reqUser]) select.value = reqUser;
+
+    select.addEventListener('change', () => {
+      const u = select.value;
+      if (u) history.replaceState(null, '', '?user=' + encodeURIComponent(u));
+      render();
+    });
+    document.getElementById('search-box').addEventListener('input', render);
+    render();
+  }
+
+  function render() {
+    const u = document.getElementById('user-select').value;
+    const query = document.getElementById('search-box').value.trim().toLowerCase();
+    const content = document.getElementById('content');
+    if (!u || !db.users[u]) { content.innerHTML = ''; return; }
+
+    const userData = db.users[u];
+    const ownedCards = userData.cards || {};
+    const ownedTrumps = userData.trumps || {};
+
+    const totalTrumps = db.catalog.trumps.length;
+    const ownedTrumpCount = Object.keys(ownedTrumps).length;
+    const totalCards = db.catalog.cards.length;
+    const ownedCardCount = Object.keys(ownedCards).length;
+
+    document.getElementById('stats-bar').innerHTML =
+      `<span>${userData.displayName || u}</span> — Gogo Cards: <span>${ownedCardCount}/${totalCards}</span> | Top Trumps: <span>${ownedTrumpCount}/${totalTrumps}</span>`;
+
+    let html = '';
+
+    // Top Trumps Section
+    const filteredTrumps = db.catalog.trumps.filter(t => t.name.toLowerCase().includes(query));
+    if (filteredTrumps.length) {
+      html += `<div class="section-title">Top Trumps Deck (${ownedTrumpCount}/${totalTrumps})</div><div class="grid">`;
+      for (const item of filteredTrumps) {
+        const qty = ownedTrumps[item.file] || 0;
+        html += `
+          <div class="card trump ${qty > 0 ? 'owned' : 'missing'}">
+            ${qty > 1 ? `<div class="count-badge">x${qty}</div>` : ''}
+            <img src="${encodeURI(item.path)}" loading="lazy" />
+            <div class="card-name">${item.name}</div>
+            <div class="card-sub">${item.stats || 'Top Trump'}</div>
+          </div>`;
+      }
+      html += `</div>`;
+    }
+
+    // Standard & Power Gogos Section
+    const filteredCards = db.catalog.cards.filter(c => c.name.toLowerCase().includes(query));
+    if (filteredCards.length) {
+      html += `<div class="section-title">Gogo's Crazy Bones (${ownedCardCount}/${totalCards})</div><div class="grid">`;
+      for (const item of filteredCards) {
+        const qty = ownedCards[item.name] || 0;
+        html += `
+          <div class="card ${qty > 0 ? 'owned' : 'missing'}">
+            ${qty > 1 ? `<div class="count-badge">x${qty}</div>` : ''}
+            <img src="${encodeURI(item.path)}" loading="lazy" />
+            <div class="card-name">${item.name}</div>
+            <div class="card-sub">${item.category}</div>
+          </div>`;
+      }
+      html += `</div>`;
+    }
+
+    content.innerHTML = html || '<div id="empty-msg">No matching cards found.</div>';
+  }
+
+  init();
+</script>
+</body>
+</html>
