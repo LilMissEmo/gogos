@@ -3,43 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
 <title>LilMissEmo's Gogo's Crazy Bones Binder</title>
 <style>
-  body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #121218; color: #f7fafc; }
-  header { background: #1a1a24; padding: 24px 20px; text-align: center; border-bottom: 2px solid #2d3748; }
-  h1 { margin: 0 0 8px; font-size: 28px; color: #90cdf4; }
+  body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #0e0c16; color: #f7fafc; }
+  header {
+    background: #141122; padding: 24px 20px; text-align: center;
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, #00d4ff, #ff2a85) 1;
+  }
+  h1 {
+    margin: 0 0 8px; font-size: 28px;
+    background: linear-gradient(90deg, #00d4ff, #ff2a85);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
   p.sub { margin: 0 0 18px; color: #a0aec0; font-size: 14px; }
   .controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 700px; margin: 0 auto; }
   select, input {
-    padding: 10px 14px; border-radius: 10px; border: 1px solid #4a5568;
-    background: #2d3748; color: #fff; font-size: 15px; outline: none;
+    padding: 10px 14px; border-radius: 10px; border: 1px solid #3b3355;
+    background: #1d1830; color: #fff; font-size: 15px; outline: none;
   }
+  select:focus, input:focus { border-color: #00d4ff; box-shadow: 0 0 10px rgba(0, 212, 255, 0.3); }
   select { min-width: 210px; cursor: pointer; }
   input { flex: 1; min-width: 200px; }
-  .stats-bar { text-align: center; padding: 14px; font-size: 15px; color: #cbd5e0; background: #16161f; }
-  .stats-bar span { color: #f6e05e; font-weight: bold; }
-  .section-title { max-width: 1200px; margin: 28px auto 12px; padding: 0 20px; font-size: 20px; color: #90cdf4; border-bottom: 1px solid #2d3748; padding-bottom: 8px; }
+  .stats-bar { text-align: center; padding: 14px; font-size: 15px; color: #cbd5e0; background: #120f1e; border-bottom: 1px solid #231d38; }
+  .stats-bar span { color: #00d4ff; font-weight: bold; }
+  .stats-bar span.pink { color: #ff2a85; }
+  .section-title {
+    max-width: 1200px; margin: 28px auto 12px; padding: 0 20px 8px; font-size: 20px;
+    color: #00d4ff; border-bottom: 1px solid #2b2444;
+  }
   .grid {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 16px; max-width: 1200px; margin: 0 auto 30px; padding: 0 20px;
   }
   .card {
-    background: #1e1e2a; border: 2px solid #2d3748; border-radius: 14px;
-    padding: 12px; text-align: center; position: relative; transition: transform 0.2s;
+    background: #171426; border: 2px solid #2d2647; border-radius: 14px;
+    padding: 12px; text-align: center; position: relative; transition: transform 0.2s, box-shadow 0.2s;
   }
-  .card.owned { border-color: #63b3ed; box-shadow: 0 4px 16px rgba(99, 179, 237, 0.2); }
-  .card.owned.trump { border-color: #f6e05e; box-shadow: 0 4px 16px rgba(246, 224, 94, 0.25); }
   .card.owned:hover { transform: translateY(-4px); }
-  .card.missing { opacity: 0.32; filter: grayscale(100%); }
+
+  /* Common - Series Trade */
+  .card.owned.rarity-common {
+    border-color: #4c3d6b;
+    box-shadow: 0 4px 12px rgba(76, 61, 107, 0.25);
+  }
+
+  /* Standard Top Trump - Soft Ice Blue */
+  .card.owned.rarity-trump {
+    border-color: #7dd3fc;
+    box-shadow: 0 0 12px rgba(125, 211, 252, 0.3);
+  }
+  .card.owned.rarity-trump .card-sub { color: #7dd3fc; }
+
+  /* Rare (Leader Rare) - Electric Cyan-Blue */
+  .card.owned.rarity-rare {
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.45);
+  }
+  .card.owned.rarity-rare .card-sub { color: #00d4ff; font-weight: 600; }
+
+  /* Rare (Power Gogo) - Neon Violet-Purple */
+  .card.owned.rarity-power {
+    border-color: #a855f7;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.45);
+  }
+  .card.owned.rarity-power .card-sub { color: #c084fc; font-weight: 600; }
+
+  /* Ultra Rare Chase (Most Wanted / Most Wanted Top Trump) - Hot Magenta-Pink */
+  .card.owned.rarity-ultrarare {
+    border-color: #ff2a85;
+    box-shadow: 0 0 18px rgba(255, 42, 133, 0.6);
+  }
+  .card.owned.rarity-ultrarare .card-sub { color: #ff69b4; font-weight: 700; }
+
+  /* Legendary Easter Egg - Neon Cyan-Blue to Hot Pink Gradient Frame */
+  .card.owned.rarity-legendary {
+    border: 2px solid transparent;
+    background:
+      linear-gradient(#171426, #171426) padding-box,
+      linear-gradient(135deg, #00d4ff, #8b5cf6, #ff2a85) border-box;
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.45), 0 0 18px rgba(255, 42, 133, 0.45);
+  }
+  .card.owned.rarity-legendary .card-sub {
+    background: linear-gradient(90deg, #00d4ff, #ff2a85);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-weight: 800;
+  }
+
+  /* Unowned cards stay monochrome and dimmed */
+  .card.missing { opacity: 0.32; filter: grayscale(100%); box-shadow: none; }
+
   .card img { width: 110px; height: 140px; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto 8px; }
   .card-name { font-weight: 700; font-size: 14px; word-break: break-word; }
   .card-sub { font-size: 11px; color: #a0aec0; margin-top: 3px; }
   .count-badge {
-    position: absolute; top: 8px; right: 8px; background: #3182ce; color: #fff;
+    position: absolute; top: 8px; right: 8px; background: #00d4ff; color: #0e0c16;
     font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 10px;
   }
-  .card.trump .count-badge { background: #d69e2e; color: #1a202c; }
+  .card.rarity-ultrarare .count-badge,
+  .card.rarity-legendary .count-badge { background: #ff2a85; color: #fff; }
+  .card.rarity-power .count-badge { background: #a855f7; color: #fff; }
   #empty-msg { text-align: center; padding: 50px 20px; color: #a0aec0; font-size: 16px; }
 </style>
 </head>
@@ -59,6 +123,15 @@
 
 <script>
   let db = { catalog: { cards: [], trumps: [] }, users: {} };
+
+  function getRarityClass(category, isMostWantedTrump = false) {
+    if (isMostWantedTrump || category === 'Most Wanted') return 'rarity-ultrarare';
+    if (category === 'Legendary Easter Egg') return 'rarity-legendary';
+    if (category === 'Leader Rare') return 'rarity-rare';
+    if (category === 'Power Gogo') return 'rarity-power';
+    if (category === 'Top Trump') return 'rarity-trump';
+    return 'rarity-common';
+  }
 
   async function init() {
     try {
@@ -105,7 +178,7 @@
     const ownedCardCount = Object.keys(ownedCards).length;
 
     document.getElementById('stats-bar').innerHTML =
-      `<span>${userData.displayName || u}</span> — Gogo Cards: <span>${ownedCardCount}/${totalCards}</span> | Top Trumps: <span>${ownedTrumpCount}/${totalTrumps}</span>`;
+      `<span class="pink">${userData.displayName || u}</span> — Gogo Cards: <span>${ownedCardCount}/${totalCards}</span> | Top Trumps: <span class="pink">${ownedTrumpCount}/${totalTrumps}</span>`;
 
     let html = '';
 
@@ -115,25 +188,29 @@
       html += `<div class="section-title">Top Trumps Deck (${ownedTrumpCount}/${totalTrumps})</div><div class="grid">`;
       for (const item of filteredTrumps) {
         const qty = ownedTrumps[item.file] || 0;
+        const isMW = item.file.startsWith('MostWanted_');
+        const rClass = getRarityClass('Top Trump', isMW);
+        const subText = isMW ? `★ Most Wanted • ${item.stats || ''}` : (item.stats || 'Top Trump');
         html += `
-          <div class="card trump ${qty > 0 ? 'owned' : 'missing'}">
+          <div class="card ${rClass} ${qty > 0 ? 'owned' : 'missing'}">
             ${qty > 1 ? `<div class="count-badge">x${qty}</div>` : ''}
             <img src="${encodeURI(item.path)}" loading="lazy" />
             <div class="card-name">${item.name}</div>
-            <div class="card-sub">${item.stats || 'Top Trump'}</div>
+            <div class="card-sub">${subText}</div>
           </div>`;
       }
       html += `</div>`;
     }
 
-    // Standard & Power Gogos Section
+    // Standard, Leader, Most Wanted, Power & Legendary Gogos Section
     const filteredCards = db.catalog.cards.filter(c => c.name.toLowerCase().includes(query));
     if (filteredCards.length) {
       html += `<div class="section-title">Gogo's Crazy Bones (${ownedCardCount}/${totalCards})</div><div class="grid">`;
       for (const item of filteredCards) {
         const qty = ownedCards[item.name] || 0;
+        const rClass = getRarityClass(item.category, false);
         html += `
-          <div class="card ${qty > 0 ? 'owned' : 'missing'}">
+          <div class="card ${rClass} ${qty > 0 ? 'owned' : 'missing'}">
             ${qty > 1 ? `<div class="count-badge">x${qty}</div>` : ''}
             <img src="${encodeURI(item.path)}" loading="lazy" />
             <div class="card-name">${item.name}</div>
