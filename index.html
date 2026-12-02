@@ -29,6 +29,39 @@
   .stats-bar { text-align: center; padding: 14px; font-size: 15px; color: #cbd5e0; background: #120f1e; border-bottom: 1px solid #231d38; }
   .stats-bar span { color: #00d4ff; font-weight: bold; }
   .stats-bar span.pink { color: #ff2a85; }
+
+  /* Top 3 Showcase Panel */
+  .showcase-wrap {
+    max-width: 760px; margin: 24px auto 10px; padding: 18px 20px 22px;
+    border-radius: 18px; text-align: center;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(#141122, #141122) padding-box,
+      linear-gradient(135deg, #00d4ff, #ff2a85) border-box;
+    box-shadow: 0 0 24px rgba(0, 212, 255, 0.18), 0 0 24px rgba(255, 42, 133, 0.18);
+  }
+  .showcase-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .showcase-title {
+    font-size: 18px; font-weight: 800;
+    background: linear-gradient(90deg, #00d4ff, #ff2a85);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .copy-cmd-btn {
+    background: linear-gradient(90deg, #00d4ff, #ff2a85); color: #0e0c16;
+    border: none; border-radius: 10px; padding: 7px 14px; font-size: 12px;
+    font-weight: 800; cursor: pointer; transition: transform 0.15s, opacity 0.15s;
+  }
+  .copy-cmd-btn:hover { transform: scale(1.04); }
+  .showcase-slots {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    max-width: 560px; margin: 0 auto;
+  }
+  .showcase-empty {
+    border: 2px dashed #3b3355; border-radius: 14px; padding: 20px 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 185px; color: #718096; font-size: 12px; background: rgba(23, 20, 38, 0.5);
+  }
+
   .section-title {
     max-width: 1200px; margin: 28px auto 12px; padding: 0 20px 8px; font-size: 20px;
     color: #00d4ff; border-bottom: 1px solid #2b2444;
@@ -43,41 +76,39 @@
   }
   .card.owned:hover { transform: translateY(-4px); }
 
-  /* Common - Series Trade */
-  .card.owned.rarity-common {
-    border-color: #4c3d6b;
-    box-shadow: 0 4px 12px rgba(76, 61, 107, 0.25);
+  /* Pin Button on Owned Cards */
+  .pin-btn {
+    position: absolute; top: 8px; left: 8px; width: 26px; height: 26px;
+    border-radius: 50%; border: 1px solid #4c3d6b; background: rgba(14, 12, 22, 0.85);
+    color: #a0aec0; font-size: 13px; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; padding: 0; transition: all 0.15s;
+  }
+  .pin-btn:hover { border-color: #00d4ff; color: #00d4ff; transform: scale(1.1); }
+  .pin-btn.pinned {
+    background: #ff2a85; border-color: #ff2a85; color: #fff;
+    box-shadow: 0 0 10px rgba(255, 42, 133, 0.7);
   }
 
+  /* Common - Series Trade */
+  .card.owned.rarity-common { border-color: #4c3d6b; box-shadow: 0 4px 12px rgba(76, 61, 107, 0.25); }
+
   /* Standard Top Trump - Soft Ice Blue */
-  .card.owned.rarity-trump {
-    border-color: #7dd3fc;
-    box-shadow: 0 0 12px rgba(125, 211, 252, 0.3);
-  }
+  .card.owned.rarity-trump { border-color: #7dd3fc; box-shadow: 0 0 12px rgba(125, 211, 252, 0.3); }
   .card.owned.rarity-trump .card-sub { color: #7dd3fc; }
 
   /* Rare (Leader Rare) - Electric Cyan-Blue */
-  .card.owned.rarity-rare {
-    border-color: #00d4ff;
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.45);
-  }
+  .card.owned.rarity-rare { border-color: #00d4ff; box-shadow: 0 0 15px rgba(0, 212, 255, 0.45); }
   .card.owned.rarity-rare .card-sub { color: #00d4ff; font-weight: 600; }
 
   /* Rare (Power Gogo) - Neon Violet-Purple */
-  .card.owned.rarity-power {
-    border-color: #a855f7;
-    box-shadow: 0 0 15px rgba(168, 85, 247, 0.45);
-  }
+  .card.owned.rarity-power { border-color: #a855f7; box-shadow: 0 0 15px rgba(168, 85, 247, 0.45); }
   .card.owned.rarity-power .card-sub { color: #c084fc; font-weight: 600; }
 
-  /* Ultra Rare Chase (Most Wanted / Most Wanted Top Trump) - Hot Magenta-Pink */
-  .card.owned.rarity-ultrarare {
-    border-color: #ff2a85;
-    box-shadow: 0 0 18px rgba(255, 42, 133, 0.6);
-  }
+  /* Ultra Rare Chase - Hot Magenta-Pink */
+  .card.owned.rarity-ultrarare { border-color: #ff2a85; box-shadow: 0 0 18px rgba(255, 42, 133, 0.6); }
   .card.owned.rarity-ultrarare .card-sub { color: #ff69b4; font-weight: 700; }
 
-  /* Legendary Easter Egg - Neon Cyan-Blue to Hot Pink Gradient Frame */
+  /* Legendary Easter Egg - Neon Blue-to-Pink Gradient */
   .card.owned.rarity-legendary {
     border: 2px solid transparent;
     background:
@@ -91,9 +122,7 @@
     font-weight: 800;
   }
 
-  /* Unowned cards stay monochrome and dimmed */
   .card.missing { opacity: 0.32; filter: grayscale(100%); box-shadow: none; }
-
   .card img { width: 110px; height: 140px; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto 8px; }
   .card-name { font-weight: 700; font-size: 14px; word-break: break-word; }
   .card-sub { font-size: 11px; color: #a0aec0; margin-top: 3px; }
@@ -126,104 +155,4 @@
 
   function getRarityClass(category, isMostWantedTrump = false) {
     if (isMostWantedTrump || category === 'Most Wanted') return 'rarity-ultrarare';
-    if (category === 'Legendary Easter Egg') return 'rarity-legendary';
-    if (category === 'Leader Rare') return 'rarity-rare';
-    if (category === 'Power Gogo') return 'rarity-power';
-    if (category === 'Top Trump') return 'rarity-trump';
-    return 'rarity-common';
-  }
-
-  async function init() {
-    try {
-      const res = await fetch('collections.json?t=' + Date.now());
-      if (!res.ok) throw new Error('No data yet');
-      db = await res.json();
-    } catch (e) {
-      document.getElementById('stats-bar').textContent = 'Waiting for first Streamer.bot sync! Open a !blindbag on stream to populate the binder.';
-      return;
-    }
-
-    const select = document.getElementById('user-select');
-    const users = Object.keys(db.users).sort((a, b) => a.localeCompare(b));
-    select.innerHTML = users.length
-      ? users.map(u => `<option value="${u}">${db.users[u].displayName || u}</option>`).join('')
-      : '<option value="">No pulls yet!</option>';
-
-    const params = new URLSearchParams(window.location.search);
-    const reqUser = (params.get('user') || '').toLowerCase();
-    if (reqUser && db.users[reqUser]) select.value = reqUser;
-
-    select.addEventListener('change', () => {
-      const u = select.value;
-      if (u) history.replaceState(null, '', '?user=' + encodeURIComponent(u));
-      render();
-    });
-    document.getElementById('search-box').addEventListener('input', render);
-    render();
-  }
-
-  function render() {
-    const u = document.getElementById('user-select').value;
-    const query = document.getElementById('search-box').value.trim().toLowerCase();
-    const content = document.getElementById('content');
-    if (!u || !db.users[u]) { content.innerHTML = ''; return; }
-
-    const userData = db.users[u];
-    const ownedCards = userData.cards || {};
-    const ownedTrumps = userData.trumps || {};
-
-    const totalTrumps = db.catalog.trumps.length;
-    const ownedTrumpCount = Object.keys(ownedTrumps).length;
-    const totalCards = db.catalog.cards.length;
-    const ownedCardCount = Object.keys(ownedCards).length;
-
-    document.getElementById('stats-bar').innerHTML =
-      `<span class="pink">${userData.displayName || u}</span> — Gogo Cards: <span>${ownedCardCount}/${totalCards}</span> | Top Trumps: <span class="pink">${ownedTrumpCount}/${totalTrumps}</span>`;
-
-    let html = '';
-
-    // Top Trumps Section
-    const filteredTrumps = db.catalog.trumps.filter(t => t.name.toLowerCase().includes(query));
-    if (filteredTrumps.length) {
-      html += `<div class="section-title">Top Trumps Deck (${ownedTrumpCount}/${totalTrumps})</div><div class="grid">`;
-      for (const item of filteredTrumps) {
-        const qty = ownedTrumps[item.file] || 0;
-        const isMW = item.file.startsWith('MostWanted_');
-        const rClass = getRarityClass('Top Trump', isMW);
-        const subText = isMW ? `★ Most Wanted • ${item.stats || ''}` : (item.stats || 'Top Trump');
-        html += `
-          <div class="card ${rClass} ${qty > 0 ? 'owned' : 'missing'}">
-            ${qty > 1 ? `<div class="count-badge">x${qty}</div>` : ''}
-            <img src="${encodeURI(item.path)}" loading="lazy" />
-            <div class="card-name">${item.name}</div>
-            <div class="card-sub">${subText}</div>
-          </div>`;
-      }
-      html += `</div>`;
-    }
-
-    // Standard, Leader, Most Wanted, Power & Legendary Gogos Section
-    const filteredCards = db.catalog.cards.filter(c => c.name.toLowerCase().includes(query));
-    if (filteredCards.length) {
-      html += `<div class="section-title">Gogo's Crazy Bones (${ownedCardCount}/${totalCards})</div><div class="grid">`;
-      for (const item of filteredCards) {
-        const qty = ownedCards[item.name] || 0;
-        const rClass = getRarityClass(item.category, false);
-        html += `
-          <div class="card ${rClass} ${qty > 0 ? 'owned' : 'missing'}">
-            ${qty > 1 ? `<div class="count-badge">x${qty}</div>` : ''}
-            <img src="${encodeURI(item.path)}" loading="lazy" />
-            <div class="card-name">${item.name}</div>
-            <div class="card-sub">${item.category}</div>
-          </div>`;
-      }
-      html += `</div>`;
-    }
-
-    content.innerHTML = html || '<div id="empty-msg">No matching cards found.</div>';
-  }
-
-  init();
-</script>
-</body>
-</html>
+    if (category === 'Legendary Easter Egg') return 'rarity-
