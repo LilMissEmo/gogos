@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>LilMissEmo's Twitch Chat Commands</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #0e0c16; color: #f7fafc; }
+  header {
+    background: #141122; padding: 26px 20px; text-align: center;
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, #00d4ff, #ff2a85) 1;
+  }
+  h1 {
+    margin: 0 0 8px; font-size: 28px;
+    background: linear-gradient(90deg, #00d4ff, #ff2a85);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  p.sub { margin: 0 0 16px; color: #a0aec0; font-size: 14px; }
+  .nav-links { margin-bottom: 18px; }
+  .nav-links a {
+    display: inline-block; padding: 7px 16px; border-radius: 999px; font-size: 13px;
+    font-weight: 700; text-decoration: none; color: #0e0c16;
+    background: linear-gradient(90deg, #00d4ff, #ff2a85);
+    transition: transform 0.15s;
+  }
+  .nav-links a:hover { transform: scale(1.04); }
+
+  .search-wrap { max-width: 620px; margin: 0 auto 16px; }
+  input#search-box {
+    width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid #3b3355;
+    background: #1d1830; color: #fff; font-size: 15px; outline: none;
+  }
+  input#search-box:focus { border-color: #00d4ff; box-shadow: 0 0 12px rgba(0, 212, 255, 0.35); }
+
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 820px; margin: 0 auto; }
+  .filter-btn {
+    padding: 8px 15px; border-radius: 999px; border: 1px solid #3b3355;
+    background: #1d1830; color: #cbd5e0; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: #00d4ff; color: #fff; }
+  .filter-btn.active {
+    background: linear-gradient(90deg, #00d4ff, #ff2a85);
+    border-color: transparent; color: #0e0c16;
+  }
+
+  .container { max-width: 1120px; margin: 24px auto 50px; padding: 0 20px; }
+  .category-section { margin-bottom: 34px; }
+  .category-title {
+    font-size: 20px; font-weight: 800; color: #00d4ff;
+    padding-bottom: 8px; margin-bottom: 14px; border-bottom: 1px solid #2b2444;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .category-count { font-size: 13px; color: #a0aec0; font-weight: 600; }
+
+  .cmd-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px;
+  }
+  .cmd-card {
+    background: #171426; border: 1px solid #2d2647; border-radius: 14px;
+    padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .cmd-card:hover {
+    transform: translateY(-2px); border-color: #00d4ff;
+    box-shadow: 0 4px 16px rgba(0, 212, 255, 0.18);
+  }
+  .cmd-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+  .cmd-name {
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 15px;
+    font-weight: 800; color: #ff2a85; word-break: break-word;
+  }
+  .cmd-aliases { font-size: 11px; color: #7dd3fc; margin-top: 3px; font-family: 'Consolas', monospace; }
+  .copy-btn {
+    background: #231d38; border: 1px solid #3b3355; color: #cbd5e0;
+    border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: all 0.15s;
+  }
+  .copy-btn:hover { border-color: #00d4ff; color: #00d4ff; }
+  .copy-btn.copied { background: #00d4ff; border-color: #00d4ff; color: #0e0c16; }
+  .cmd-desc { font-size: 13px; color: #cbd5e0; line-height: 1.45; }
+  .cmd-tag {
+    display: inline-block; margin-top: 10px; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px; color: #a0aec0;
+  }
+  #empty-msg { text-align: center; padding: 50px 20px; color: #a0aec0; font-size: 16px; display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LilMissEmo's Stream Commands</h1>
+  <p class="sub">Click any command to copy it straight to your clipboard and paste it in Twitch chat</p>
+  <div class="nav-links">
+    <a href="index.html">📖 Open Gogo's Crazy Bones Binder</a>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="search-box" placeholder="Search commands (e.g., !blindbag, !sr, lights, points, 8ball)..." />
+  </div>
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" data-cat="all">All Commands</button>
+    <button class="filter-btn" data-cat="gogos">🃏 Gogo's Crazy Bones</button>
+    <button class="filter-btn" data-cat="music">🎵 Spotify Music</button>
+    <button class="filter-btn" data-cat="lights">💡 Room Lights</button>
+    <button class="filter-btn" data-cat="points">🪙 Points & Minigames</button>
+    <button class="filter-btn" data-cat="fun">🎲 Fun & Sound Alerts</button>
+    <button class="filter-btn" data-cat="chat">💬 Chat & Info</button>
+  </div>
+</header>
+
+<div class="container" id="commands-container"></div>
+<div id="empty-msg">No matching commands found. Try another keyword!</div>
+
+<script>
+  const COMMANDS = [
+    // Gogo's Crazy Bones
+    { cat: "gogos", cmd: "!blindbag", aliases: "", desc: "Open a free Gogo's Crazy Bones blind bag pack on stream (10 min cooldown).", tag: "Gogo's Cards" },
+    { cat: "gogos", cmd: "!gogos", aliases: "!album • !binder", desc: "Check your Gogo card count, Top Trumps progress, and get your personal digital binder link.", tag: "Gogo's Cards" },
+    { cat: "gogos", cmd: "!battle @user", aliases: "", desc: "Challenge another chatter to a Top Trumps card battle.", tag: "Gogo's Top Trumps" },
+    { cat: "gogos", cmd: "!stat <speed|bounce|balance>", aliases: "", desc: "Pick your stat when challenged to a Top Trumps battle.", tag: "Gogo's Top Trumps" },
+    { cat: "gogos", cmd: "!trade @user <YourCard> for <TheirCard>", aliases: "", desc: "Offer to swap one of your Gogo cards or Top Trumps with another viewer.", tag: "Gogo's Trading" },
+    { cat: "gogos", cmd: "!accept", aliases: "", desc: "Accept an incoming Gogo card trade offer.", tag: "Gogo's Trading" },
+    { cat: "gogos", cmd: "!showcase <Card1, Card2, Card3>", aliases: "!showcase clear", desc: "Pin up to 3 favorite owned cards to the top of your public binder.", tag: "Gogo's Binder" },
+
+    // Spotify Music
+    { cat: "music", cmd: "!sr <Spotify link>", aliases: "!request • !songRequest", desc: "Request a Spotify song (available to followers, or anyone via Channel Points).", tag: "Spotify" },
+    { cat: "music", cmd: "!song", aliases: "!nowplaying", desc: "Display the currently playing Spotify track.", tag: "Spotify" },
+    { cat: "music", cmd: "!lastSong", aliases: "", desc: "Show the previous song that played on stream.", tag: "Spotify" },
+    { cat: "music", cmd: "!queue", aliases: "!spotQueue", desc: "View the upcoming Spotify song request queue.", tag: "Spotify" },
+    { cat: "music", cmd: "!mySongs", aliases: "", desc: "Check the songs you currently have in the request queue.", tag: "Spotify" },
+    { cat: "music", cmd: "!wrongSong", aliases: "", desc: "Remove the last song you requested from the queue.", tag: "Spotify" },
+    { cat: "music", cmd: "!link", aliases: "!spotLink • !songLink", desc: "Get the direct Spotify link for the current track.", tag: "Spotify" },
+    { cat: "music", cmd: "!vSkip", aliases: "!voteSkip", desc: "Vote to skip the currently playing song.", tag: "Spotify" },
+    { cat: "music", cmd: "!playlists", aliases: "!playlist", desc: "View available stream Spotify playlists.", tag: "Spotify" },
+    { cat: "music", cmd: "!volume <1-100>", aliases: "!vol", desc: "Adjust song request playback volume.", tag: "Spotify" },
+
+    // Govee Room Lights
+    { cat: "lights", cmd: "!govColor <color>", aliases: "", desc: "Change the room's Govee smart lights to a color or hex code (e.g., !govColor purple).", tag: "Govee Lights" },
+    { cat: "lights", cmd: "!govBrightness <1-100>", aliases: "", desc: "Adjust the brightness of the room lights.", tag: "Govee Lights" },
+    { cat: "lights", cmd: "!govColorTemp <temp>", aliases: "", desc: "Change the warm/cool white temperature of the lights.", tag: "Govee Lights" },
+    { cat: "lights", cmd: "!govPScene", aliases: "", desc: "Switch the lights to a preloaded animated scene.", tag: "Govee Lights" },
+    { cat: "lights", cmd: "!govMScene", aliases: "", desc: "Switch the lights to a music-reactive scene.", tag: "Govee Lights" },
+    { cat: "lights", cmd: "!govDScene", aliases: "", desc: "Activate a custom DIY lighting scene.", tag: "Govee Lights" },
+    { cat: "lights", cmd: "!govSnapshot", aliases: "", desc: "Apply a saved Govee lighting snapshot.", tag: "Govee Lights" },
+    { cat: "lights", cmd: "!govPower", aliases: "", desc: "Toggle the Govee room lights on or off.", tag: "Govee Lights" },
+
+    // Points & Minigames
+    { cat: "points", cmd: "!points", aliases: "", desc: "Check your current loyalty points balance and leaderboard rank.", tag: "StreamElements" },
+    { cat: "points", cmd: "!leaderboard", aliases: "!top", desc: "View the top loyalty points leaderboard.", tag: "StreamElements" },
+    { cat: "points", cmd: "!givepoints @user <amount>", aliases: "", desc: "Transfer some of your loyalty points to another chatter.", tag: "StreamElements" },
+    { cat: "points", cmd: "!gamble / !roulette <amount>", aliases: "", desc: "Risk your loyalty points in chat roulette.", tag: "Minigame" },
+    { cat: "points", cmd: "!slots <amount>", aliases: "", desc: "Spin the chat slot machine for loyalty points.", tag: "Minigame" },
+    { cat: "points", cmd: "!bet <option> <amount>", aliases: "!contest", desc: "Check an active prediction contest or place a points bet.", tag: "Minigame" },
+    { cat: "points", cmd: "!redeem <item>", aliases: "!items", desc: "Browse StreamElements store items or redeem one
